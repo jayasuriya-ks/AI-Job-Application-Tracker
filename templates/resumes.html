@@ -1,0 +1,44 @@
+<!DOCTYPE>
+<html>
+<head>
+    <title> Resume History </title>
+</head>
+<body>
+    <h1> Resume History </h1>
+
+    {% if resumes %}
+        <table border="1" cellpadding="8" >
+            <tr>
+                <th> Filename </th>
+                <th> Email </th>
+                <th> Phone </th>
+                <th> Skills </th>
+                <th> Uploaded </th>
+                <th> Details </th>
+                <th> Delete </th>
+            </tr>
+
+            {% for resume in resumes %}
+                <tr>
+                    <td> {{resume[1]}} </td>
+                    <td> {{resume[2]}}</td>
+                    <td> {{resume[3]}}</td>
+                    <td> {{resume[4] or "Not detected" }}</td>
+                    <td> {{resume[5]}}</td>
+                    <td> <a href="/resumes/{{resume[0]}}"> View </a></td>
+                    <td>
+                        <form action="/delete-resume/{{resume[0]}}" method="POST"
+                        onsubmit="return confirm('Delete this resume ?');">
+                            <button type="submit"> Delete </button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p> NO resumes uploaded yet. </p>
+    {% endif %}
+
+    <p><a href="/"> Back to Job Tracker </a></p>
+</body>
+</html>

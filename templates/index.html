@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang = "en">
+<head>
+    <meta charset ="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> AI Job Application Tracker </title>
+</head>
+
+<body>
+
+<h1> AI Job Application Tracker </h1>
+<h2> Add a Job Application </h2>
+
+<div>
+    <h3> Application Summary </h3>
+    <p>Applied:{{status_counts.get('Applied',0)}}</p>
+    <p>Interview:{{status_counts.get('Interview',0)}}</p>
+    <p>Offer:{{status_counts.get('Offer',0)}}</p>
+    <p>Rejected:{{status_counts.get('Rejected',0)}}</p>
+    <p>Withdrawn:{{status_counts.get('Withdrawn',0)}}</p>
+</div>
+<form action="/applications" method ="POST">
+
+    <label> Company Name: </label>
+    <input type="text" name="company" required maxlength="100">
+    <br><br>
+
+    <label> Job Title: </label>
+    <input type="text" name="job_title" required maxlength="150">
+    <br><br>
+
+    <label> Location: </label>
+    <input type="text" name="job_location" maxlength="100">
+    <br><br>
+
+    <label> Job URL: </label>
+    <input type="url" name="job_url">
+    <br><br>
+
+    <label> Job Description: </label>
+    <textarea name ="job_description"></textarea>
+    <br><br>
+
+    <label> Application Date: </label>
+    <input type="date" name="application_date" required>
+    <br><br>
+
+    <label> Status: </label>
+    <select name ="status">
+        <option value="Applied"> Applied </option>
+        <option value="Interview"> Interview </option>
+        <option value="Offer"> Offer </option>
+        <option value="Rejected"> Rejected </option>
+        <option value="Withdrawn"> Withdrawn </option>
+    </select>
+    <br><br>
+
+    <label> Notes: </label>
+    <textarea name="notes"></textarea>
+    <br><br>
+
+    <button type="submit"> Save Application </button>
+</form>
+
+<hr>
+
+<h2> Upload Resume PDF </h2>
+<form action="/upload-resume" method="POST" enctype="multipart/form-data">
+    <input type="file" name="resume" accept=".pdf" required>
+    <button type="submit"> Upload Resume </button>
+</form>
+
+<p>
+    <a href="/resumes"> View Uploaded Resumes </a>
+</p>
+
+<h2> My Applications </h2>
+
+{% if applications %}
+
+    <form action="/" method="GET">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search Company or Job Title"
+            value="{{search}}">
+        <label for="status"> Filter by status: </label>
+        <select name="status" id="status">
+            <option value=""{% if status==""%}selected{% endif%}> All Statuses </option>
+            <option value="Applied"{% if status=="Applied"%}selected{% endif%}> Applied </option>
+            <option value="Interview"{% if status=="Interview"%}selected{% endif%}> Interview </option>
+            <option value="Offer"{% if status=="Offer"%}selected{% endif%}> Offer </option>
+            <option value="Rejected"{% if status=="Rejected"%}selected{% endif%}> Rejected </option>
+            <option value="Withdrawn"{% if status=="Withdrawn"%}selected{% endif%}> Withdrawn </option>
+        </select>
+        <button type="submit"> submit </button>
+        <a href="/"> Clear </a>
+    </form>
+
+    {% for application in applications %}
+        <div>
+            <h3>{{application[1]}}</h3>
+
+            <p> Job Title: {{application[2]}}</p>
+            <p> Location: {{application[3] or 'Not specified' }}</p>
+            <p> Applied On: {{application[6]}}</p>
+            <p> Status: {{application[7]}}</p>
+
+            <form action="/applications/{{application[0] }}/edit" method="GET">
+                <button type="submit"> Edit </button>
+            </form>
+
+            <form action="/applications/{{application[0] }}/delete" method="POST">
+                <button type="submit"> Delete </button>
+            </form>
+
+        </div>
+        <hr>
+
+    {% endfor %}
+{% else %}
+    <p> No applications added yet. </p>
+{% endif %}
+
+</body>
+</html>

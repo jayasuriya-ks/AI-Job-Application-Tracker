@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="with=devie-width, initial-scale=1.0">
+    <title> Edit Job Application </title>
+</head>
+<body>
+
+<h1> Edit Job Application </h1>
+<form action="/applications/{{application[0]}}/update" method = "POST">
+
+    <label> Company Name: </label>
+    <input type="text"
+            name="company"
+            value="{{application[1]}}"
+            required
+            maxlength="100">
+    <br><br>
+
+    <label> Job Title: </label>
+    <input type="text"
+           name="job_title"
+           value="{{application[2]}}"
+           required
+           maxlength="150">
+    <br><br>
+
+    <label> Location: </label>
+    <input type="text"
+           name="job_location"
+           value="{{application[3] or ''}}">
+    <br><br>
+
+    <label> Job URL: </label>
+    <input type="url"
+           name="job_url"
+           value="{{application[4] or ''}}">
+    <br><br>
+
+    <label> Job Description: </label>
+    <textarea name="job_description">{{application[5] or ''}}</textarea>
+    <br><br>
+
+    <label> Application Date: </label>
+    <input type="date"
+           name="application_date"
+           value="{{application[6]}}"
+           required>
+    <br><br>
+
+    <label> Status: </label>
+    <select name="status">
+        <option value="Applied"
+                {% if application[7]=='Applied' %} selected {% endif %}>
+            Applied
+        </option>
+
+        <option value="Interview"
+                {% if application[7]=='Interview' %} selected {% endif %}>
+            Interview
+        </option>
+
+        <option value="Offer"
+                {% if application[7]=='Offer' %} selected {% endif %}>
+            Offer
+        </option>
+
+        <option value="Rejected"
+                {% if application[7]=='Rejected' %} selected {% endif %}>
+            Rejected
+        </option>
+
+        <option value="Withdrawn"
+                {% if application[7]=='Withdrawn' %} selected {% endif %}>
+            Withdrawn
+        </option>
+    </select>
+    <br><br>
+
+    <label>Notes: </label>
+    <textarea name="notes">{{application[8] or ''}} </textarea>
+    <br><br>
+
+    <button type="submit"> Save Changes </button>
+</form>
+<br>
+
+<a href = "/"> Back to Applications </a>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Resume Parser Results </title>
+</head>
+<body>
+    <h1> Resume Parser Results </h1>
+    <h2> Extracted Details </h2>
+
+    <p><strong>Email:</strong>{{resume_details.email or "Not found"}}</p>
+    <p><strong>Phone:</strong>{{resume_details.phone or "Not found"}}</p>
+
+    <h3> Skills Found </h3>
+
+    {% if resume_details.skills %}
+        <ul>
+            {% for skill in resume_details.skills %}
+                <li>{{skill}}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p> No matching skill found. </p>
+    {% endif %}
+
+    <h2> Full Extracted Resume Text </h2>
+
+    {% if resume_text %}
+        <pre> {{resume_text}} </pre>
+    {% else %}
+        <p> No text could be extracted from this PDF. It may be a scanned image. </p>
+    {% endif %}
+
+    <a href="/"> Back to Job Tracker </a>
+</body>
+</html>
