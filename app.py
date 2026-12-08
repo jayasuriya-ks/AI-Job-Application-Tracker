@@ -355,7 +355,7 @@ def extract_resume_details(resume_text):
     found_skills = []
 
     #Normalize whitespace from PDF text
-    normalized_text = re.sub(r"\s+","",resume_text)
+    normalized_text = re.sub(r"\s+"," ",resume_text)
 
     for skill in skills_list:
         #Match multi-word skills even if the PDF has line breaks
@@ -386,7 +386,7 @@ def upload_resume():
         return "Please choose a PDF file."
 
     if not file.filename.lower().endswith(".pdf"):
-        return "Please upload a PDF file."
+        return "Please upload a PDF file.", 400
 
     filename = secure_filename(file.filename)
 
@@ -412,29 +412,45 @@ def upload_resume():
 
     resume_details = extract_resume_details(resume_text)
 
-    #Save extracted resume details in MySQL
-    connection = get_db_connection()
-    cursor = connection.cursor()
+    # Save extracted resume details in MySQL
+    connection = None
+    cursor = None
 
-    skills_text = ",".join(resume_details["skills"])
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
 
-    cursor.execute(
-        """
-        INSERT INTO resumes
-        (filename, email, phone, skills, resume_text)
-        VALUES (%s, %s, %s, %s, %s)
-        """,
-        (
-            filename,
-            resume_details["email"],
-            resume_details["phone"],
-            skills_text,
-            resume_text
+        skills_text = ",".join(resume_details["skills"])
+
+        cursor.execute(
+            """
+            INSERT INTO resumes
+            (filename, email, phone, skills, resume_text)
+            VALUES (%s, %s, %s, %s, %s)
+            """,
+            (
+                filename,
+                resume_details["email"],
+                resume_details["phone"],
+                skills_text,
+                resume_text
+            )
         )
-    )
-    connection.commit()
-    cursor.close()
-    connection.close()
+
+        connection.commit()
+
+    except Exception:
+        if os.path.exists(file_path):
+            os.remove(file_path)
+
+        return "Could not save resume details. Please try again.", 500
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        if connection is not None:
+            connection.close()
 
     return render_template("resume_result.html",
                            resume_text=resume_text,

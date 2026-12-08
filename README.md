@@ -1,124 +1,234 @@
 # AI-Powered Job Application Tracker
 
-A Flask and MySQL web application for tracking job applications, extracting information from resumes, and matching resume skills against job descriptions.
+## Overview
+
+The AI-Powered Job Application Tracker is a web-based application developed using Python, Flask, and MySQL to help users manage job applications, extract information from resumes, and identify skill matches between resumes and job descriptions.
+
+The project consists of three main modules: Job Tracker, AI Resume Parser, and Job Matcher.
 
 ## Features
 
-- **Job Tracker:** Add, view, edit, delete, search, and filter job applications.
-- **Resume Parser:** Upload PDF resumes, extract resume text and skills, and store resume details.
-- **Job Matcher:** Compare resume skills with job-description skills and calculate a match percentage.
-- **Database Storage:** Store job applications and resume details in MySQL.
+### 1. Job Tracker
 
-## Tech Stack
+- Add new job applications.
+- View all saved applications.
+- Edit existing application details.
+- Delete job applications.
+- Search applications.
+- Filter applications based on status.
+- Track application statuses:
+  - Applied
+  - Interview
+  - Offer
+  - Rejected
+  - Withdrawn
 
-- Python
-- Flask
-- MySQL
-- HTML, CSS, Jinja
-- PDF text extraction
-- Regular-expression-based skill matching
+### 2. AI Resume Parser
+
+- Upload resumes in PDF format.
+- Extract text from uploaded resumes.
+- Identify email addresses and phone numbers.
+- Extract technical skills using predefined skill keywords and regular expressions.
+- Store extracted resume information in MySQL.
+- Handle missing information and invalid PDF uploads.
+
+### 3. Job Matcher
+
+- Select an uploaded resume and a saved job application.
+- Extract recognized skills from the job description.
+- Compare resume skills against job requirements.
+- Identify matched and missing skills.
+- Calculate the skill match percentage.
+
+### 4. Database Management
+
+- Store job application details in MySQL.
+- Store uploaded resume information and extracted details.
+- Retrieve and update application and resume records.
+
+## Technology Stack
+
+| Category | Technology |
+|----------|------------|
+| Programming Language | Python |
+| Backend Framework | Flask |
+| Database | MySQL |
+| Frontend | HTML, CSS, Jinja2 |
+| Resume Processing | PDF Text Extraction |
+| Skill Extraction | Regular Expressions |
+| Testing | Pytest |
+| Performance Measurement | Python timeit |
 
 ## Database Schema
 
-The project uses a MySQL database named `job_tracker_db` with two tables.
+**Database Name:** `job_tracker_db`
 
 ### 1. Applications Table
 
-Stores job application details.
-
-| Column | Data Type | Details |
-|---|---|---|
-| `id` | INT | Primary key, auto-increment |
-| `company` | VARCHAR(100) | Required |
-| `job_title` | VARCHAR(150) | Required |
-| `job_location` | VARCHAR(100) | Optional |
-| `job_url` | VARCHAR(500) | Optional |
-| `job_description` | TEXT | Optional |
-| `application_date` | DATE | Required |
-| `status` | ENUM | Defaults to `Applied` |
-| `notes` | TEXT | Optional |
-| `created_at` | TIMESTAMP | Defaults to current timestamp |
-
-**Application status values:**
-- Applied
-- Interview
-- Offer
-- Rejected
-- Withdrawn
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INT | Unique application ID |
+| company | VARCHAR(100) | Company name |
+| job_title | VARCHAR(150) | Job title |
+| job_location | VARCHAR(100) | Job location |
+| job_url | VARCHAR(500) | Job posting URL |
+| job_description | TEXT | Job description |
+| application_date | DATE | Date of application |
+| status | ENUM | Application status |
+| notes | TEXT | Additional notes |
+| created_at | TIMESTAMP | Record creation time |
 
 ### 2. Resumes Table
 
-Stores uploaded resume details and extracted information.
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INT | Unique resume ID |
+| filename | VARCHAR(255) | Uploaded resume filename |
+| email | VARCHAR(255) | Extracted email address |
+| phone | VARCHAR(50) | Extracted phone number |
+| skills | TEXT | Extracted technical skills |
+| resume_text | LONGTEXT | Extracted resume content |
+| uploaded_at | TIMESTAMP | Resume upload time |
 
-| Column | Data Type | Details |
-|---|---|---|
-| `id` | INT | Primary key, auto-increment |
-| `filename` | VARCHAR(255) | Uploaded file name |
-| `email` | VARCHAR(255) | Extracted email |
-| `phone` | VARCHAR(50) | Extracted phone number |
-| `skills` | TEXT | Extracted skills |
-| `resume_text` | LONGTEXT | Extracted resume text |
-| `uploaded_at` | TIMESTAMP | Defaults to current timestamp |
+## Setup and Installation
 
-## Setup
+### Prerequisites
 
-### 1. Clone the repository
+- Python 3.x
+- MySQL Server
+- Git
+
+### 1. Clone Repository
 
 ```bash
 git clone <your-github-repository-url>
 cd <your-project-folder>
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Create Virtual Environment
 
 ```bash
-py -m venv .venv
+python -m venv .venv
+```
+
+### 3. Activate Virtual Environment
+
+**Windows:**
+
+```bash
 .venv\Scripts\activate
 ```
 
-### 3. Install dependencies
+### 4. Install Dependencies
 
 ```bash
-py -m pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### 4. Configure the MySQL database
+### 5. Configure MySQL Database
 
-Create a MySQL database named `job_tracker_db` and create the `applications` and `resumes` tables using the schema documented above.
+Create the database:
 
-### 5. Configure environment variables
-
-Copy `.env.example` to `.env`:
-
-```bash
-copy .env.example .env
+```sql
+CREATE DATABASE job_tracker_db;
 ```
 
-Open `.env` and enter your MySQL database details:
+Create the `applications` and `resumes` tables using the schema described above.
 
-```dotenv
-DB_HOST=your_database_host
-DB_USER=your_database_user
-DB_PASSWORD=your_database_password
+### 6. Configure Environment Variables
+
+Create a `.env` file in the project root directory and add:
+
+```env
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
 DB_NAME=job_tracker_db
 ```
 
-Do not upload your `.env` file to GitHub.
+Replace the database credentials with your local MySQL configuration.
 
-### 6. Run the application
+### 7. Run Application
 
 ```bash
-py app.py
+python app.py
 ```
 
-Open the local URL shown in the terminal.
+Open the application in your browser:
 
-## Project Status
+```text
+http://127.0.0.1:5000/
+```
 
-The core job-tracking, resume-parsing, and job-matching workflows have been implemented and tested locally.
+## Usage
+
+### Job Tracker
+
+1. Open the application.
+2. Add job application details.
+3. View, edit, or delete applications.
+4. Search and filter applications using their status.
+
+### AI Resume Parser
+
+1. Navigate to the Resume Parser section.
+2. Upload a PDF resume.
+3. Extract resume information and technical skills.
+4. View the extracted details.
+
+### Job Matcher
+
+1. Navigate to the Job Matcher section.
+2. Select an uploaded resume.
+3. Select a job application.
+4. View the matched skills, missing skills, and skill match percentage.
+
+## Testing and Results
+
+The project was tested using Pytest to verify functionality, input validation, error handling, and skill-matching logic.
+
+### Test Results
+
+| Metric | Result |
+|--------|--------|
+| Total Tests Passed | 38 |
+| Test Failures | 0 |
+| Overall Test Execution | 38 passed in 6.10 seconds |
+| Resume Parser Statement Coverage | 100% |
+| Job Matcher Statement Coverage | 100% |
+
+### Performance Results
+
+**Resume Parser**
+
+| Metric | Result |
+|--------|--------|
+| Iterations | 1,000 |
+| Total Execution Time | 0.2748 seconds |
+| Average Parsing Time | 0.2748 ms |
+
+*Measured for the resume text extraction function. PDF reading, file upload, and database operations are excluded.*
+
+**Job Matcher**
+
+| Metric | Result |
+|--------|--------|
+| Iterations | 1,000 |
+| Total Execution Time | 1.3116 seconds |
+| Average Request Time | 1.3116 ms |
+
+*Measured using Flask's test client with mocked database responses. This is a local test benchmark, not production latency.*
 
 ## Future Improvements
 
-- Improve skill matching to recognize more skill variations and synonyms.
-- Add more automated tests.
-- Improve the results page and user interface.
+- Expand the technical skill dictionary and support additional skill variations and synonyms.
+- Improve resume parsing accuracy.
+- Enhance the user interface and application experience.
+- Add more test cases for additional edge conditions.
+- Explore advanced job-matching techniques.
+
+## Author
+
+**Jayasuriya K S**
+
+This project was developed to demonstrate skills in Python, Flask, MySQL, backend development, PDF processing, regular expressions, automated testing, and performance measurement.
